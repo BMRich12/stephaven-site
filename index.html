@@ -508,12 +508,6 @@
               <h3>Railway crossings</h3>
               <p>Lay a path across a railway and villagers wait for the train. <a href="changelog/">What's new</a></p>
             </div>
-            <div id="wk-gnome">
-              <span class="sym"><img src="img/pioneer-gnome.png" alt="" width="120" height="113"></span>
-              <span class="tag">Founders' gift</span>
-              <h3>The Pioneer Gnome</h3>
-              <p>Download now and this founders' statue is yours. It won't be offered again.</p>
-            </div>
           </div>
         </div>
       </div>
@@ -723,7 +717,7 @@
 })();
 </script>
 <script>
-/* This week: the Moonfair, the season and the founders' gift, worked out on the visitor's own clock. */
+/* This week: the Moonfair, and the season, worked out on the visitor's own clock. */
 (function () {
   // Full moons, UTC seconds, from the game's own Meeus calculation (Moonfair.swift,
   // via AppStore/tools/hq/telemetrydeck_daily.py). Runs to 2029; regenerate before then.
@@ -758,9 +752,6 @@
   ];
   document.querySelector('[data-season-title]').textContent = SEASONS[idx][0];
   document.querySelector('[data-season-text]').textContent = SEASONS[idx][1];
-
-  // The Pioneer Gnome is for downloads before the end of January 31, 2027 (Pacific).
-  if (now > Date.UTC(2027, 1, 1, 8) / 1000) document.getElementById('wk-gnome').remove();
 })();
 </script>
 <script src="map.js?v=13" defer></script>
