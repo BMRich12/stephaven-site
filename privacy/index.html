@@ -70,7 +70,7 @@
   <img src="../img/icon-180.png" alt="StepHaven app icon">
   <div>
     <h1>Privacy<span>policy</span></h1>
-    <p class="updated">Effective 16 November 2026</p>
+    <p class="updated">Effective 2 December 2026</p>
   </div>
 </header>
 
@@ -79,7 +79,7 @@
   <div class="card">
     <ul class="plain">
       <li>Your step count (and wheelchair pushes, or the workout data of an Ember you start) is used on your phone. It is never sent to us or to anyone else, and it is never stored in StepHaven's iCloud data. Analytics only learn which broad band your game level is in (see Anonymous analytics).</li>
-      <li>There are no accounts. Your havens are stored on your phone and in your own iCloud, which we can't see.</li>
+      <li>There are no accounts. Your havens are stored on your phone and in your own iCloud, which we can't see. A backup copy of each haven you built is also kept with us, so it can be recovered if it's lost (see Your havens and progress).</li>
       <li>StepHaven has no ads, does no tracking, and never sells or shares your data for advertising.</li>
       <li>We only receive what's described below: anonymous usage counts, the join codes, join requests, player names and reports that shared havens need, the havens you choose to share as passports, bug reports, questions, ideas or survey answers you choose to send, the nomination sent when a passport wears the Gilded Passport cover, and, if you take part in the Haven Showcase, your sign-up and the haven you choose to send in.</li>
     </ul>
@@ -130,6 +130,8 @@
   <h2>Your havens and progress</h2>
   <p>What you build, your inventory, levels and similar game progress are saved on your phone. If you're signed in to iCloud, StepHaven also backs them up to your own private iCloud storage through Apple's CloudKit, so you can restore them on a new phone. StepHaven's developer cannot see the contents of your private iCloud data.</p>
   <p>The backup holds your game progress, such as your havens and their names, items, points spent, your experience total (which grows as you walk and play, but isn't a step count), the name and colour you chose for shared havens, and the players you've hidden or blocked. It never holds your step, push or calorie counts. After a restore, anything that depends on your walking is worked out again from Apple Health on your phone.</p>
+  <p>Once a day, StepHaven also keeps a copy of your havens, items and settings in the app on your phone, the last seven days, so you can go back to an earlier day (Settings → iCloud Backup → Restore an Earlier Save) if something goes wrong. These copies stay on your phone and are never sent anywhere. They're removed when you delete the app.</p>
+  <p>From version 1.0.11, StepHaven also keeps a backup copy of each haven you built (its layout, name and look) in StepHaven's own iCloud database, about twice a day, so a haven can be recovered even if your iCloud is full or the app was deleted (Settings → iCloud Backup → Recover Havens). Each copy is stored under your anonymous iCloud identifier, can only be read by you and by StepHaven's developer, and is used only to restore your havens and to help when you ask for support. It never holds your step, push or calorie counts. Only the last two copies of each haven are kept; a haven's copies are deleted when you delete the haven, and you can delete all of them at any time in Settings (Delete My Haven Backups).</p>
   <p>Photos you take in photo mode, and pictures of your havens shown in the app, are kept in the app on your phone. They aren't backed up to StepHaven's iCloud data or sent anywhere unless you share them.</p>
 </section>
 
@@ -200,6 +202,7 @@
   <h2>Bug reports, questions and ideas</h2>
   <p>If you send a bug report from the app (Settings → Help → Report a Bug), it's stored in Apple's public CloudKit database, readable only by you and StepHaven's developer. It holds the category you pick and what you write, the app's version and build, your iPhone model, iOS version and the app's language, how many havens you have and whether you're in a shared haven, a picture of your haven's map if you choose to add one, and your anonymous iCloud identifier. It never includes step counts. If it can't be sent, the app offers to send it by email instead.</p>
   <p>If you send a question or an idea from the app (Settings → Help → Ask or Suggest), it's stored the same way, readable only by you and StepHaven's developer. It holds the kind you pick (a question, an idea or something else), what you write, the app's version and build, your iPhone model, iOS version and the app's language, and your anonymous iCloud identifier. It never includes step counts or anything from Apple Health. If your phone is offline, it waits on your phone and is sent later.</p>
+  <p>If you need help with your progress, you can send us a progress report (Settings → Get in Touch → Send My Progress to Support). It opens your phone's share sheet with a short text you can read before sending, and it's only sent if you send it, by email or however you choose. It holds your anonymous player identifier, your level and experience total, your points to spend and points spent, the items you hold, each haven's name, identifier, how many things are in it and whether it's backed up or shared, which daily copies your phone keeps, and the app's version, your iPhone model, iOS version and language. It never includes step, push or calorie counts. We use it only to help you and to look into the problem.</p>
   <p>If StepHaven's developer answers a report, a question or an idea, the answer arrives as a letter in the game's mailbox. To deliver it, the app keeps one small record for your phone in Apple's public CloudKit database, named from your anonymous iCloud identifier and readable only by you and StepHaven's developer. It holds only the letters written to you, signed so the app can tell they came from us.</p>
 </section>
 
@@ -268,6 +271,8 @@
     <li>Join codes: until everyone has left the haven. Join requests: up to seven days. Decline and block records: until the player is unblocked.</li>
     <li>Passports: until you turn their access off or delete the haven; after that, only a note that access is off, with the haven's name and your chosen name. Views counted against a passport: as long as it exists.</li>
     <li>Reports (on players or passports), bug reports, questions and ideas: until they're dealt with, and no longer than a year.</li>
+    <li>Progress reports you send us: as long as needed to help you, and no longer than a year.</li>
+    <li>The daily copies on your phone: seven days, on your phone only.</li>
     <li>Letters written to you in reply to a report: until we withdraw them, and no longer than a year.</li>
     <li>Featured Haven nominations: until we've decided, and no longer than a year.</li>
     <li>Haven Showcase sign-ups, our decisions, and havens sent in but not shown: until the Showcase's first edition ends, and no longer than a year. Havens on the Showcase: until you or we take them off.</li>
