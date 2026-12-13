@@ -1,4 +1,4 @@
-/* The Android waiting list (English and zh-Hant). Sits on site.css and creators.css. */
+/* The Android waiting list (ten languages). Sits on site.css and creators.css. */
 .join { margin-top: 22px; background: var(--key); border: 2px solid var(--ink); padding: 20px 22px 18px; }
 .join .field { display: grid; gap: 6px; margin-bottom: 14px; }
 .join label { font-weight: 600; font-size: 16px; }
@@ -21,3 +21,9 @@
 .reply{padding:18px 0 46px;max-width:34rem}
 .reply h1{margin-bottom:12px}
 .reply .lede{margin-bottom:18px}
+
+/* Ten languages: let the list wrap with room between them */
+.cr > .lang{display:flex;flex-wrap:wrap;gap:4px 16px}
+/* Accented capitals need the room; Korean breaks between words */
+.cr h1:is(:lang(de),:lang(es),:lang(fr),:lang(nl),:lang(pt)){line-height:1.1}
+.cr:lang(ko){word-break:keep-all}
