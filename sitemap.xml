@@ -21,7 +21,7 @@
   <url><loc>https://stephaven.app/journal/building-with-friends/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://stephaven.app/press/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://stephaven.app/changelog/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://stephaven.app/privacy/</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://stephaven.app/privacy/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://stephaven.app/support/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://stephaven.app/rules/</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://stephaven.app/journal/cozy-walking-game/</loc><lastmod>2026-11-20</lastmod></url>
@@ -36,8 +36,8 @@
   <url><loc>https://stephaven.app/pt-pt/showcase/rules/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://stephaven.app/zh-hant/showcase/rules/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://stephaven.app/journal/walking-without-guilt/</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://stephaven.app/journal/stephaven-vs-pikmin-bloom/</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://stephaven.app/journal/games-like-pikmin-bloom/</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://stephaven.app/journal/stephaven-vs-pikmin-bloom/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://stephaven.app/journal/games-like-pikmin-bloom/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://stephaven.app/build-planner/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://stephaven.app/ja/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://stephaven.app/zh-hant/</loc><lastmod>2026-11-20</lastmod></url>
@@ -54,4 +54,6 @@
       <video:publication_date>2026-11-20T18:54:56-08:00</video:publication_date>
     </video:video>
   </url>
+  <url><loc>https://stephaven.app/android/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://stephaven.app/zh-hant/android/</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
