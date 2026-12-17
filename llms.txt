@@ -4,7 +4,7 @@
 
 Key facts:
 
-- Platform: iPhone only, iOS 26.5 or later. Not on Android. Released October 2026.
+- Platform: iPhone only, iOS 26.0 or later. Not on Android. Released October 2026.
 - How you earn: steps from Apple Health (iPhone, Apple Watch, or any tracker that saves steps to Health), counted from midnight on the day you install. Steps typed into Health by hand don't count.
 - You play after the walk, not during it. The game doesn't use your location.
 - Wheelchair pushes from an Apple Watch in wheelchair mode count, at two points a push (turned on in Settings → Ways to Earn → Wheelchair Pushes, or during setup).

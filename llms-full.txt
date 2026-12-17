@@ -68,7 +68,7 @@ Contact: northlaneapps@gmail.com
 
 ## Requirements and privacy
 
-- iPhone only, iOS 26.5 or later. Not available on Android or iPad.
+- iPhone only, iOS 26.0 or later. Not available on Android or iPad.
 - Languages: English, German, Spanish, French, Japanese, Korean, Dutch, Brazilian Portuguese, European Portuguese and Traditional Chinese.
 - Age rating 9+ on the US App Store.
 - Step, push and workout data are read from Apple Health on the phone only to work out points. They aren't sent to the developer or anyone else.
