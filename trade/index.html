@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A trade · StepHaven</title>
+<meta name="description" content="A StepHaven player wants to trade. The first one to shake on it gets it.">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6817135263">
+<meta name="theme-color" content="#E5EDC6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StepHaven">
+<meta property="og:title" content="Want to trade?">
+<meta property="og:description" content="A StepHaven player has something to swap. The first one to shake on it gets it.">
+<meta property="og:image" content="https://stephaven.app/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StepHaven, the town you build by walking.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TryStepHaven">
+<meta name="twitter:image" content="https://stephaven.app/img/og/home.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<!-- Where a public trade link lands (StepCity/Trading/TradeLinkStore.swift).
+     The preview Worker (AppStore/tools/passport-preview/trade.mjs) puts the
+     trade in #trade and its picture in the metadata; without it the page
+     still opens the link in the app. No player names here, ever. -->
+<style>
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-display: swap; src: url(../fonts/BarlowCondensed-800.woff2) format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-weight: 500; font-display: swap; src: url(../fonts/Barlow-500.woff2) format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url(../fonts/Barlow-600.woff2) format('woff2'); }
+  :root {
+    color-scheme: light;
+    --field: #E7EECB; --margin: #F6F8EA; --ink: #1B2A1D; --ink-soft: #3B4E3D;
+    --path: #D33F27; --path-deep: #A82E1A; --sign: #285E33;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--field); color: var(--ink); }
+  body {
+    font-family: Barlow, system-ui, sans-serif; font-weight: 500;
+    display: grid; place-items: center; min-height: 100vh; padding: 24px 16px;
+    background-image:
+      linear-gradient(rgba(47,111,163,.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47,111,163,.10) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  main {
+    width: 100%; max-width: 420px; background: var(--margin); border-radius: 22px;
+    padding: 32px 24px 26px; text-align: center;
+    box-shadow: 0 1px 0 rgba(27,42,29,.08), 0 18px 40px -18px rgba(27,42,29,.35);
+  }
+  img.icon { width: 84px; height: 84px; border-radius: 19px; box-shadow: 0 6px 16px -6px rgba(27,42,29,.4); }
+  h1 {
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800;
+    font-size: 40px; line-height: .95; margin: 18px 0 10px; letter-spacing: .005em;
+  }
+  p { color: var(--ink-soft); font-size: 17px; line-height: 1.45; margin: 0 0 22px; }
+  .button {
+    display: block; width: 100%; padding: 15px 18px; border-radius: 14px; text-decoration: none;
+    font-weight: 600; font-size: 18px;
+  }
+  .open { background: var(--path); color: #fff; }
+  .open:active { background: var(--path-deep); }
+  .store { margin-top: 10px; color: var(--sign); background: rgba(40,94,51,.08); }
+  .small { margin: 18px 0 0; font-size: 13px; color: var(--ink-soft); opacity: .8; }
+  .gone { display: none; }
+  img.card { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 14px; margin-bottom: 4px; box-shadow: 0 8px 20px -10px rgba(27,42,29,.5); }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" id="art" src="../img/icon-180.png" alt="">
+  <h1 id="title">Someone wants to trade</h1>
+  <p id="lede">Open it in StepHaven to see the trade. The first one to shake on it gets it.</p>
+  <a class="button open" id="open" href="stephaven://">Open the trade</a>
+  <a class="button store" id="store" href="https://apps.apple.com/app/apple-store/id6817135263?pt=127985050&amp;ct=trade&amp;mt=8">Get StepHaven, free on iPhone</a>
+  <p class="small" id="note">StepHaven is a town you build by walking. New here? You can trade after your first week, so this one may be gone by then, but you can post your own.</p>
+</main>
+<script type="application/json" id="trade">{}</script>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search), code = (q.get('c') || '').toUpperCase();
+    var valid = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{10}$/.test(code);
+    var $ = function (id) { return document.getElementById(id); };
+    var trade = {};
+    try { trade = JSON.parse($('trade').textContent) || {}; } catch (e) { /* the plain page */ }
+    // The visitor's language; Traditional Chinese or English.
+    var zh = (navigator.languages || [navigator.language || '']).slice(0, 1).some(function (l) { return /^zh/i.test(l); });
+    var words = zh ? {
+      title: '有人想跟你交換', lede: '在 StepHaven 打開就能看到內容。第一個握手的人就換到了。',
+      has: function (give, get) { return '對方有' + give + '，想換' + get + '。'; }, first: '第一個握手的人就換到了。',
+      open: '打開這筆交換', store: '免費下載 StepHaven（iPhone）',
+      note: 'StepHaven 是走路就能蓋小鎮的遊戲。剛開始玩？玩滿一週才能交換，到時這筆可能已經沒了，但你可以發自己的。',
+      taken: '被別人搶先了', takenLede: '這筆交換已經完成。你也可以在 StepHaven 發自己的交換連結。',
+      gone: '這筆交換結束了', goneLede: '這個連結已經不能用了。你也可以在 StepHaven 發自己的交換連結。',
+      broken: '這個連結好像壞了', brokenLede: '請對方再傳一次交換連結。', app: '打開 StepHaven'
+    } : {
+      title: 'Someone wants to trade', lede: 'Open it in StepHaven to see the trade. The first one to shake on it gets it.',
+      has: function (give, get) { return 'They have ' + give + '. Got ' + get + '?'; }, first: 'The first one to shake on it gets it.',
+      open: 'Open the trade', store: 'Get StepHaven, free on iPhone',
+      note: 'StepHaven is a town you build by walking. New here? You can trade after your first week, so this one may be gone by then, but you can post your own.',
+      taken: 'Someone got there first', takenLede: 'This trade is done. You can post a trade link of your own in StepHaven.',
+      gone: 'This trade has ended', goneLede: 'The link isn\u2019t open any more. You can post one of your own in StepHaven.',
+      broken: 'This link looks broken', brokenLede: 'Ask for the trade link again.', app: 'Open StepHaven'
+    };
+    if (zh) document.documentElement.lang = 'zh-Hant';
+    function say(title, lede, open) {
+      $('title').textContent = title; $('lede').textContent = lede; $('open').textContent = open;
+      $('store').textContent = words.store; $('note').textContent = words.note;
+    }
+    if (!valid) { say(words.broken, words.brokenLede, words.app); return; }
+    // No jump to the app on load: with the app installed, iOS opens it from
+    // the link itself, and an app's own browser (Threads, say) shows this
+    // page, where the button does it.
+    $('open').href = 'stephaven://trade/' + code;
+    if (trade.state === 'taken') { say(words.taken, words.takenLede, words.app); $('open').href = 'stephaven://'; return; }
+    if (trade.state === 'ended') { say(words.gone, words.goneLede, words.app); $('open').href = 'stephaven://'; return; }
+    var lang = zh ? 'zh' : 'en';
+    if (trade.state === 'up' && trade.give && trade.get) {
+      say(words.has(trade.give[lang], trade.get[lang]), words.first, words.open);
+      if (trade.card) { $('art').className = 'card'; $('art').src = '/trade/preview.jpg?c=' + code; }
+    } else { say(words.title, words.lede, words.open); }
+  })();
+</script>
+</body>
+</html>
