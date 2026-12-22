@@ -13,10 +13,6 @@
           {
             "/": "/join/*",
             "comment": "A shared haven's invite: opens Join with the code"
-          },
-          {
-            "/": "/trade/*",
-            "comment": "A public trade link: opens the trade"
           }
         ]
       }

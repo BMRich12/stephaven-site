@@ -6,7 +6,6 @@
 <title>A trade · StepHaven</title>
 <meta name="description" content="A StepHaven player wants to trade. The first one to shake on it gets it.">
 <meta name="robots" content="noindex">
-<meta name="apple-itunes-app" content="app-id=6817135263">
 <meta name="theme-color" content="#E5EDC6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StepHaven">
@@ -25,7 +24,12 @@
 <!-- Where a public trade link lands (StepCity/Trading/TradeLinkStore.swift).
      The preview Worker (AppStore/tools/passport-preview/trade.mjs) puts the
      trade in #trade and its picture in the metadata; without it the page
-     still opens the link in the app. No player names here, ever. -->
+     still opens the link in the app. No player names here, ever.
+     Every tap on a link shows this page first: /trade/ is left out of
+     .well-known/apple-app-site-association, because StepHaven 1.1.1 and older
+     would open on it and do nothing (Dec 22 2026). Put it back once most
+     players have a version that trades. No Smart App Banner either: its Open
+     would leave the trade behind. -->
 <style>
   @font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-display: swap; src: url(../fonts/BarlowCondensed-800.woff2) format('woff2'); }
   @font-face { font-family: 'Barlow'; font-weight: 500; font-display: swap; src: url(../fonts/Barlow-500.woff2) format('woff2'); }
@@ -64,7 +68,8 @@
   .open:active { background: var(--path-deep); }
   .store { margin-top: 10px; color: var(--sign); background: rgba(40,94,51,.08); }
   .small { margin: 18px 0 0; font-size: 13px; color: var(--ink-soft); opacity: .8; }
-  .gone { display: none; }
+  .update { display: block; margin: 16px 0 0; padding: 6px; font-size: 15px; line-height: 1.4; color: var(--sign); }
+  .gone, [hidden] { display: none; }
   img.card { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 14px; margin-bottom: 4px; box-shadow: 0 8px 20px -10px rgba(27,42,29,.5); }
 </style>
 </head>
@@ -75,6 +80,7 @@
   <p id="lede">Open it in StepHaven to see the trade. The first one to shake on it gets it.</p>
   <a class="button open" id="open" href="stephaven://">Open the trade</a>
   <a class="button store" id="store" href="https://apps.apple.com/app/apple-store/id6817135263?pt=127985050&amp;ct=trade&amp;mt=8">Get StepHaven, free on iPhone</a>
+  <a class="update" id="update" href="https://apps.apple.com/app/id6817135263">Nothing showed up? You may need to update StepHaven.</a>
   <p class="small" id="note">StepHaven is a town you build by walking. New here? You can trade after your first week, so this one may be gone by then, but you can post your own.</p>
 </main>
 <script type="application/json" id="trade">{}</script>
@@ -90,7 +96,7 @@
     var words = zh ? {
       title: '有人想跟你交換', lede: '在 StepHaven 打開就能看到內容。第一個握手的人就換到了。',
       has: function (give, get) { return '對方有' + give + '，想換' + get + '。'; }, first: '第一個握手的人就換到了。',
-      open: '打開這筆交換', store: '免費下載 StepHaven（iPhone）',
+      open: '打開這筆交換', update: '打開後沒看到交換？可能要先更新 StepHaven。', store: '免費下載 StepHaven（iPhone）',
       note: 'StepHaven 是走路就能蓋小鎮的遊戲。剛開始玩？玩滿一週才能交換，到時這筆可能已經沒了，但你可以發自己的。',
       taken: '被別人搶先了', takenLede: '這筆交換已經完成。你也可以在 StepHaven 發自己的交換連結。',
       gone: '這筆交換結束了', goneLede: '這個連結已經不能用了。你也可以在 StepHaven 發自己的交換連結。',
@@ -98,7 +104,7 @@
     } : {
       title: 'Someone wants to trade', lede: 'Open it in StepHaven to see the trade. The first one to shake on it gets it.',
       has: function (give, get) { return 'They have ' + give + '. Got ' + get + '?'; }, first: 'The first one to shake on it gets it.',
-      open: 'Open the trade', store: 'Get StepHaven, free on iPhone',
+      open: 'Open the trade', update: 'Nothing showed up? You may need to update StepHaven.', store: 'Get StepHaven, free on iPhone',
       note: 'StepHaven is a town you build by walking. New here? You can trade after your first week, so this one may be gone by then, but you can post your own.',
       taken: 'Someone got there first', takenLede: 'This trade is done. You can post a trade link of your own in StepHaven.',
       gone: 'This trade has ended', goneLede: 'The link isn\u2019t open any more. You can post one of your own in StepHaven.',
@@ -108,11 +114,12 @@
     function say(title, lede, open) {
       $('title').textContent = title; $('lede').textContent = lede; $('open').textContent = open;
       $('store').textContent = words.store; $('note').textContent = words.note;
+      // Only beside a button that opens a trade.
+      $('update').textContent = words.update; $('update').hidden = open !== words.open;
     }
     if (!valid) { say(words.broken, words.brokenLede, words.app); return; }
-    // No jump to the app on load: with the app installed, iOS opens it from
-    // the link itself, and an app's own browser (Threads, say) shows this
-    // page, where the button does it.
+    // No jump to the app on load: without the app, Safari would answer with
+    // an "address is invalid" alert. The button opens it.
     $('open').href = 'stephaven://trade/' + code;
     if (trade.state === 'taken') { say(words.taken, words.takenLede, words.app); $('open').href = 'stephaven://'; return; }
     if (trade.state === 'ended') { say(words.gone, words.goneLede, words.app); $('open').href = 'stephaven://'; return; }
