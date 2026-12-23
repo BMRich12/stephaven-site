@@ -70,7 +70,7 @@
   <img src="../img/icon-180.png" alt="StepHaven app icon">
   <div>
     <h1>Privacy<span>policy</span></h1>
-    <p class="updated">Effective 13 December 2026</p>
+    <p class="updated">Effective 23 December 2026</p>
   </div>
 </header>
 
@@ -117,7 +117,7 @@
 
 <section id="steps-and-apple-health">
   <h2>Steps and Apple Health</h2>
-  <p>If you allow it, StepHaven reads your step count from Apple Health to work out how many points you've earned. If you use a wheelchair and turn on Wheelchair Pushes, it also reads the wheelchair pushes your Apple Watch records, which earn points the same way. When you light an Ember before a workout, it also reads the active calories (Active Energy) and exercise minutes your Apple Watch records during that Ember only, so workouts like cycling or swimming can earn points too. It reads only those four kinds of data, it reads workout data only during the Embers you start, and it never writes to Health.</p>
+  <p>If you allow it, StepHaven reads your step count from Apple Health to work out how many points you've earned. If you use a wheelchair and turn on Wheelchair Pushes, it also reads the wheelchair pushes your Apple Watch records, which earn points the same way. When you light an Ember before a workout, it also reads the active calories (Active Energy) and exercise minutes your Apple Watch records during that Ember only, so workouts like cycling or swimming can earn points too. For watches that don't record exercise minutes (Garmin watches, through Garmin Connect), it reads the workouts recorded during that Ember instead: when they started and ended and which app recorded them. It reads only those five kinds of data, it reads calories, exercise minutes and workouts only for the Embers you start, and it never writes to Health.</p>
   <ul class="plain">
     <li>Your step, push and workout data is used on your phone to calculate points, levels, boosters and rewards (for example, how long you've been walking toward a merchant's visit or a hatching egg). It is never sent to us or to anyone else, never stored in StepHaven's iCloud data, and never used for advertising. The one exception is your game level's broad band, described under Anonymous analytics.</li>
     <li>To keep things fair, StepHaven keeps a record of each day's counted movement on your phone once the day has settled, so steps added to Health later don't change it. From StepHaven's second build on, this record is kept out of your iPhone's own backup. A few of the app's settings and totals stored on your phone can be part of that backup, which StepHaven can't read.</li>
@@ -163,7 +163,7 @@
   <ul class="plain">
     <li>what's built in the haven, its look (season and time-of-day settings) and the time zone its clock follows, but not who placed each item;</li>
     <li>the haven's name and the name and colour you chose to show friends (both checked against the word filter), the names of any Workshop buildings in it, and pet names that pass the filter;</li>
-    <li>a small picture of the haven's map, if it has one;</li>
+    <li>a small picture of the haven's map, if it has one, and a link preview showing the map beside its passport cover;</li>
     <li>when it was last updated, how many people may open it, and your anonymous iCloud identifier, so only you can update it or turn it off.</li>
   </ul>
   <p>It never holds step counts, your level or anything from Apple Health.</p>
@@ -194,6 +194,8 @@
     <li><strong>What friends see.</strong> After that, everything between you and a friend (friend requests, your profile with its banner, name, colour, icon, the badges you choose to show and your passports, and whether you're online, if Display Activity is on) is encrypted on your phone and kept in the public database only as sealed messages that just that friend's phone can open. StepHaven's developer can't read them. Your friends list and keys are kept in your own iCloud.</li>
     <li><strong>Badges.</strong> Some badges are earned by walking a set amount. A badge only says it was earned; it never carries a step count or anything else from Apple Health, and you choose which badges to show.</li>
     <li><strong>Haven invites.</strong> If you invite a friend into a shared haven you started, a record holding the haven's name, its join code and link, your chosen name and your friend's anonymous iCloud identifier is saved in the public database until they answer, or for up to seven days. If they say no, a small record with the join code and their identifier tells your phone.</li>
+    <li><strong>Trading.</strong> When you trade in-game resources with a friend, the offer is encrypted on your phone and kept in the public database as a sealed message that only that friend's phone can open. The answers beside it (accept, decline, shake on it or cancel) aren't sealed, but they don't say who the players are or what is being swapped. They are saved under your anonymous iCloud identifier, like everything in that database. A log of your trades is kept in your own iCloud. Trading never involves money, steps or step counts.</li>
+    <li><strong>Trade links.</strong> If you post a trade as a public link, anyone who has the link can see the trade, its picture, and the name, icon and colour you chose. When someone takes it, their chosen name is saved with it so your phone can tell you who. You can take a link down at any time.</li>
     <li><strong>Blocking.</strong> Players you block are kept in a list on your phone and in your iCloud backup. So they can't open your passports, each passport stores a scrambled (hashed) form of their identifiers, which can't be turned back into who they are.</li>
     <li><strong>Incognito</strong> (Player Settings) hides your profile and turns off new friend codes and requests. You can remove, block or report any player from their profile.</li>
   </ul>
@@ -227,6 +229,7 @@
     <li>Analytics never include step, push or calorie counts, or anything about whether you've connected Apple Health or count pushes, or anything you've typed, such as names or join codes. For Embers, analytics count only that one was lit, its chosen length, where it was lit from (such as the app, a widget or Siri) and whether it earned any points, never how many points or any calorie or minute figures.</li>
     <li>Analytics do include which broad band your game level is in: 1–4, 5–9, 10–19, 20–34, 35–49, 50–74, 75–99 or 100 and up. It's sent with each count and once when you move into a new band, so we can see whether the game's pace feels right. Because levels grow mostly from walking, this counts as fitness information. It's never your exact level, your XP or a step number, it isn't linked to you, and it's never used for advertising.</li>
     <li>The welcome screens may ask where you heard about StepHaven. Answering is optional; if you pick an answer (such as TikTok or a friend), only that choice is counted.</li>
+    <li>New players may get one of two introductions to the game. Analytics include which one a phone got, how far it got through it, and whether the app closed unexpectedly or a step took a long time, so we can tell which works better.</li>
     <li>When you buy something, the analytics count the purchase: which product, whether it was a free trial, the App Store country, the currency and the price. They don't include anything that identifies you or your Apple Account.</li>
     <li>The data is used only to improve the game. It is not used for advertising and is not combined with data from other apps or websites.</li>
   </ul>
