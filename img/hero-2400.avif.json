@@ -1,4 +1,4 @@
 {
-  "prompt": "Origin: AVIF re-encode (ffmpeg libsvtav1, CRF 32, single image, scaled to 2400 wide) of hero.jpg; no generation.",
-  "createdAt": "2026-11-21T00:00:00.000Z"
+  "prompt": "Origin: AVIF encode (ffmpeg libsvtav1, CRF 38, scaled to 2400 wide) of a StepHaven map render, the harbour town, Dec 28 2026; no generation.",
+  "createdAt": "2026-12-28T00:00:00.000Z"
 }
